@@ -159,8 +159,19 @@ function getRetryDelay(error: unknown): number {
 function isQuotaError(error: unknown): boolean {
   const status = getErrorStatus(error);
 
+  // HTTP 429 means quota or rate limit exceeded.
   if (status === 429) {
     return true;
+  }
+
+  // Server errors are temporary failures, not quota errors.
+  if (
+    status === 500 ||
+    status === 502 ||
+    status === 503 ||
+    status === 504
+  ) {
+    return false;
   }
 
   let message = "";
