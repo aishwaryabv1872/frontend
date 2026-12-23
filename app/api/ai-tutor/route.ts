@@ -351,6 +351,10 @@ Instructions:
 
         console.error("AI Tutor Gemini error:", {
           name: getErrorName(error),
+          message:
+            error instanceof Error
+              ? error.message
+              : String(error),
           status,
           attempt: attempt + 1,
         });
@@ -414,6 +418,10 @@ Instructions:
 
     console.error("AI Tutor request failed:", {
       name: getErrorName(error),
+      message:
+        error instanceof Error
+          ? error.message
+          : String(error),
       status,
     });
 
